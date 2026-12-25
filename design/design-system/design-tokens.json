@@ -1,0 +1,481 @@
+{
+    "name":  "Sekolah Pascasarjana Poliban",
+    "version":  1,
+    "statement":  "Formal, authoritative academic portal design system for Sekolah Pascasarjana Politeknik Negeri Banjarmasin with deep navy, crisp white, soft gray, and subtle gold accents.",
+    "description":  "This design system defines the public institutional web portal for **Sekolah Pascasarjana Politeknik Negeri Banjarmasin (Poliban)**. It projects academic authority, institutional credibility, and administrative clarity for prospective graduate students (S2 \u0026 S3), faculty, researchers, and industry partners.\n\nThe aesthetic follows a **Corporate / Modern Editorial** direction: generous whitespace, disciplined 12-column grid alignment, crisp typographic hierarchy pairing authoritative serif headlines with humanist sans-serif body copy, and restrained hairline gold accents that frame key institutional moments without visual clutter.",
+    "voice":  "- **Tone of voice:** Formal, dignified, informative, and welcoming in standard Indonesian (*Bahasa Indonesia baku*). Avoid casual slang or marketing hype.\n- **Capitalisation:** Title Case for navigation items, program names, and section titles; Sentence case for descriptions, requirements, and body copy.\n- **Terminology:** Consistently use *Program Studi*, *Jenjang S2 (Magister Terapan)*, *Jenjang S3 (Doktor Terapan)*, *Jadwal Seminar*, *Penerimaan Mahasiswa Baru*, and *Direktur Sekolah Pascasarjana*.\n- **Dates \u0026 numbers:** Indonesian format (`14 Januari 2027`, `09.00 – 11.30 WITA`), with `tabular-nums` on all dates, times, and durations.",
+    "tokens":  {
+                   "type":  [
+                                {
+                                    "lineHeight":  "26px",
+                                    "size":  "16px",
+                                    "letterSpacing":  "0px",
+                                    "name":  "Body LG",
+                                    "family":  "PT Sans",
+                                    "weight":  400,
+                                    "id":  "body-lg"
+                                },
+                                {
+                                    "letterSpacing":  "0.1px",
+                                    "weight":  400,
+                                    "name":  "Body MD",
+                                    "lineHeight":  "22px",
+                                    "id":  "body-md",
+                                    "size":  "14px",
+                                    "family":  "PT Sans"
+                                },
+                                {
+                                    "letterSpacing":  "-0.5px",
+                                    "family":  "PT Serif",
+                                    "id":  "display-lg",
+                                    "weight":  700,
+                                    "size":  "44px",
+                                    "name":  "Display LG",
+                                    "lineHeight":  "52px"
+                                },
+                                {
+                                    "letterSpacing":  "-0.25px",
+                                    "weight":  700,
+                                    "name":  "Headline LG",
+                                    "id":  "headline-lg",
+                                    "lineHeight":  "42px",
+                                    "size":  "34px",
+                                    "family":  "PT Serif"
+                                },
+                                {
+                                    "weight":  700,
+                                    "name":  "Headline MD",
+                                    "id":  "headline-md",
+                                    "size":  "24px",
+                                    "lineHeight":  "32px",
+                                    "letterSpacing":  "0px",
+                                    "family":  "PT Serif"
+                                },
+                                {
+                                    "size":  "14px",
+                                    "letterSpacing":  "0.2px",
+                                    "weight":  700,
+                                    "id":  "label-lg",
+                                    "family":  "PT Sans",
+                                    "lineHeight":  "20px",
+                                    "name":  "Label LG"
+                                },
+                                {
+                                    "size":  "12px",
+                                    "family":  "PT Sans",
+                                    "lineHeight":  "16px",
+                                    "name":  "Label MD",
+                                    "weight":  700,
+                                    "id":  "label-md",
+                                    "letterSpacing":  "0.4px"
+                                },
+                                {
+                                    "letterSpacing":  "0.2px",
+                                    "lineHeight":  "18px",
+                                    "weight":  500,
+                                    "id":  "mono-sm",
+                                    "family":  "Source Code Pro",
+                                    "size":  "12px",
+                                    "name":  "Mono SM"
+                                },
+                                {
+                                    "size":  "20px",
+                                    "id":  "title-lg",
+                                    "family":  "PT Sans",
+                                    "name":  "Title LG",
+                                    "letterSpacing":  "0px",
+                                    "lineHeight":  "28px",
+                                    "weight":  700
+                                },
+                                {
+                                    "family":  "PT Sans",
+                                    "lineHeight":  "24px",
+                                    "letterSpacing":  "0.1px",
+                                    "weight":  700,
+                                    "size":  "16px",
+                                    "name":  "Title MD",
+                                    "id":  "title-md"
+                                }
+                            ],
+                   "surface":  {
+                                   "light":  {
+                                                 "outline":  "#C4C6CE",
+                                                 "foreground":  "#1B1B1E",
+                                                 "background":  "#FBF9FB",
+                                                 "surface":  "#EFEDF0",
+                                                 "onSurface":  "#44474D"
+                                             },
+                                   "dark":  {
+                                                "background":  "#121315",
+                                                "surface":  "#1F1F22",
+                                                "outline":  "#44474D",
+                                                "foreground":  "#E4E2E5",
+                                                "onSurface":  "#C4C6CE"
+                                            }
+                               },
+                   "radius":  [
+                                  {
+                                      "value":  "8px",
+                                      "id":  "DEFAULT",
+                                      "name":  "DEFAULT"
+                                  },
+                                  {
+                                      "value":  "9999px",
+                                      "id":  "full",
+                                      "name":  "full"
+                                  },
+                                  {
+                                      "name":  "lg",
+                                      "value":  "16px",
+                                      "id":  "lg"
+                                  },
+                                  {
+                                      "id":  "md",
+                                      "name":  "md",
+                                      "value":  "12px"
+                                  },
+                                  {
+                                      "value":  "0px",
+                                      "name":  "none",
+                                      "id":  "none"
+                                  },
+                                  {
+                                      "name":  "sm",
+                                      "id":  "sm",
+                                      "value":  "6px"
+                                  }
+                              ],
+                   "colors":  [
+                                  {
+                                      "foreground":  "#E4E2E5",
+                                      "value":  "#121315",
+                                      "name":  "Background",
+                                      "role":  "background",
+                                      "tones":  [
+                                                    "#FBF9FB",
+                                                    "#121315"
+                                                ],
+                                      "id":  "background"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#BA1A1A",
+                                                    "#FFB4AB"
+                                                ],
+                                      "id":  "error",
+                                      "role":  "error",
+                                      "value":  "#FFB4AB",
+                                      "name":  "Error",
+                                      "foreground":  "#690005"
+                                  },
+                                  {
+                                      "name":  "Error Container",
+                                      "tones":  [
+                                                    "#FFDAD6",
+                                                    "#93000A"
+                                                ],
+                                      "id":  "error-container",
+                                      "value":  "#93000A",
+                                      "role":  "error-container",
+                                      "foreground":  "#FFDAD6"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#B4C7EB",
+                                                    "#4C5F7E"
+                                                ],
+                                      "value":  "#4C5F7E",
+                                      "name":  "Inverse Primary",
+                                      "role":  "inverse-primary",
+                                      "id":  "inverse-primary"
+                                  },
+                                  {
+                                      "value":  "#E4E2E5",
+                                      "tones":  [
+                                                    "#303033",
+                                                    "#E4E2E5"
+                                                ],
+                                      "foreground":  "#303033",
+                                      "id":  "inverse-surface",
+                                      "name":  "Inverse Surface",
+                                      "role":  "inverse-surface"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#74777E",
+                                                    "#8E9098"
+                                                ],
+                                      "role":  "outline",
+                                      "name":  "Outline",
+                                      "id":  "outline",
+                                      "value":  "#8E9098"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#C4C6CE",
+                                                    "#44474D"
+                                                ],
+                                      "value":  "#44474D",
+                                      "role":  "outline-variant",
+                                      "id":  "outline-variant",
+                                      "name":  "Outline Variant"
+                                  },
+                                  {
+                                      "name":  "Primary",
+                                      "tones":  [
+                                                    "#000E24",
+                                                    "#B4C7EB"
+                                                ],
+                                      "foreground":  "#1D314D",
+                                      "role":  "primary",
+                                      "value":  "#B4C7EB",
+                                      "id":  "primary"
+                                  },
+                                  {
+                                      "id":  "primary-container",
+                                      "foreground":  "#D5E3FF",
+                                      "value":  "#0F2440",
+                                      "role":  "primary-container",
+                                      "name":  "Primary Container"
+                                  },
+                                  {
+                                      "role":  "scrim",
+                                      "id":  "scrim",
+                                      "value":  "#000000",
+                                      "name":  "Scrim"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#585F6C",
+                                                    "#C0C7D6"
+                                                ],
+                                      "id":  "secondary",
+                                      "foreground":  "#2A313D",
+                                      "name":  "Secondary",
+                                      "role":  "secondary",
+                                      "value":  "#C0C7D6"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#DCE2F3",
+                                                    "#404754"
+                                                ],
+                                      "value":  "#404754",
+                                      "id":  "secondary-container",
+                                      "name":  "Secondary Container",
+                                      "role":  "secondary-container",
+                                      "foreground":  "#DCE2F3"
+                                  },
+                                  {
+                                      "value":  "#000000",
+                                      "id":  "shadow",
+                                      "role":  "shadow",
+                                      "name":  "Shadow"
+                                  },
+                                  {
+                                      "value":  "#121315",
+                                      "foreground":  "#E4E2E5",
+                                      "role":  "surface",
+                                      "name":  "Surface",
+                                      "tones":  [
+                                                    "#FBF9FB",
+                                                    "#121315"
+                                                ],
+                                      "id":  "surface"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#FFFFFF",
+                                                    "#39393B"
+                                                ],
+                                      "role":  "surface-bright",
+                                      "value":  "#39393B",
+                                      "id":  "surface-bright",
+                                      "name":  "Surface Bright"
+                                  },
+                                  {
+                                      "tones":  [
+                                                    "#EFEDF0",
+                                                    "#1F1F22"
+                                                ],
+                                      "role":  "surface-container",
+                                      "name":  "Surface Container",
+                                      "id":  "surface-container",
+                                      "value":  "#1F1F22"
+                                  },
+                                  {
+                                      "name":  "Surface Container High",
+                                      "role":  "surface-container-high",
+                                      "tones":  [
+                                                    "#E9E7EA",
+                                                    "#292A2C"
+                                                ],
+                                      "value":  "#292A2C",
+                                      "id":  "surface-container-high"
+                                  },
+                                  {
+                                      "value":  "#343537",
+                                      "id":  "surface-container-highest",
+                                      "tones":  [
+                                                    "#E4E2E5",
+                                                    "#343537"
+                                                ],
+                                      "name":  "Surface Container Highest",
+                                      "role":  "surface-container-highest"
+                                  },
+                                  {
+                                      "name":  "Surface Container Low",
+                                      "value":  "#1B1B1E",
+                                      "tones":  [
+                                                    "#F5F3F6",
+                                                    "#1B1B1E"
+                                                ],
+                                      "role":  "surface-container-low",
+                                      "id":  "surface-container-low"
+                                  },
+                                  {
+                                      "id":  "surface-container-lowest",
+                                      "value":  "#0D0E10",
+                                      "tones":  [
+                                                    "#FFFFFF",
+                                                    "#0D0E10"
+                                                ],
+                                      "name":  "Surface Container Lowest",
+                                      "role":  "surface-container-lowest"
+                                  },
+                                  {
+                                      "name":  "Surface Dim",
+                                      "role":  "surface-dim",
+                                      "value":  "#121315",
+                                      "id":  "surface-dim",
+                                      "tones":  [
+                                                    "#DBD9DC",
+                                                    "#121315"
+                                                ]
+                                  },
+                                  {
+                                      "foreground":  "#C4C6CE",
+                                      "role":  "surface-variant",
+                                      "name":  "Surface Variant",
+                                      "tones":  [
+                                                    "#E1E2EA",
+                                                    "#44474D"
+                                                ],
+                                      "id":  "surface-variant",
+                                      "value":  "#44474D"
+                                  },
+                                  {
+                                      "name":  "Tertiary",
+                                      "tones":  [
+                                                    "#7A5731",
+                                                    "#ECBE90"
+                                                ],
+                                      "value":  "#ECBE90",
+                                      "role":  "tertiary",
+                                      "id":  "tertiary",
+                                      "foreground":  "#462A08"
+                                  },
+                                  {
+                                      "id":  "tertiary-container",
+                                      "value":  "#371E00",
+                                      "role":  "tertiary-container",
+                                      "name":  "Tertiary Container",
+                                      "foreground":  "#FFDCBB",
+                                      "tones":  [
+                                                    "#FFEEE0",
+                                                    "#371E00"
+                                                ]
+                                  },
+                                  {
+                                      "role":  "gold-accent",
+                                      "value":  "#C59B27",
+                                      "name":  "Gold Accent",
+                                      "id":  "gold-accent"
+                                  },
+                                  {
+                                      "value":  "#F7F1E1",
+                                      "role":  "gold-soft",
+                                      "id":  "gold-soft",
+                                      "name":  "Gold Soft"
+                                  },
+                                  {
+                                      "value":  "#1B1B1E",
+                                      "role":  "status-completed",
+                                      "name":  "Status Completed",
+                                      "id":  "status-completed"
+                                  },
+                                  {
+                                      "name":  "Status Completed Bg",
+                                      "value":  "#E4E2E5",
+                                      "role":  "status-completed-bg",
+                                      "id":  "status-completed-bg"
+                                  },
+                                  {
+                                      "role":  "status-ongoing",
+                                      "value":  "#14532D",
+                                      "name":  "Status Ongoing",
+                                      "id":  "status-ongoing"
+                                  },
+                                  {
+                                      "name":  "Status Ongoing Bg",
+                                      "role":  "status-ongoing-bg",
+                                      "value":  "#DCFCE7",
+                                      "id":  "status-ongoing-bg"
+                                  },
+                                  {
+                                      "role":  "status-upcoming",
+                                      "id":  "status-upcoming",
+                                      "name":  "Status Upcoming",
+                                      "value":  "#000E24"
+                                  },
+                                  {
+                                      "role":  "status-upcoming-bg",
+                                      "id":  "status-upcoming-bg",
+                                      "value":  "#D5E3FF",
+                                      "name":  "Status Upcoming Bg"
+                                  }
+                              ],
+                   "spacing":  [
+                                   {
+                                       "value":  "24px",
+                                       "name":  "gutter-lg",
+                                       "id":  "gutter-lg"
+                                   },
+                                   {
+                                       "value":  "16px",
+                                       "id":  "gutter-md",
+                                       "name":  "gutter-md"
+                                   },
+                                   {
+                                       "value":  "8px",
+                                       "id":  "gutter-sm",
+                                       "name":  "gutter-sm"
+                                   },
+                                   {
+                                       "id":  "gutter-xl",
+                                       "name":  "gutter-xl",
+                                       "value":  "32px"
+                                   },
+                                   {
+                                       "value":  "4px",
+                                       "name":  "gutter-xs",
+                                       "id":  "gutter-xs"
+                                   },
+                                   {
+                                       "id":  "page-margin",
+                                       "value":  "16px",
+                                       "name":  "page-margin"
+                                   },
+                                   {
+                                       "id":  "section-lg",
+                                       "value":  "72px",
+                                       "name":  "section-lg"
+                                   },
+                                   {
+                                       "value":  "48px",
+                                       "id":  "section-sm",
+                                       "name":  "section-sm"
+                                   }
+                               ]
+               }
+}

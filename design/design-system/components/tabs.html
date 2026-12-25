@@ -1,0 +1,54 @@
+<!-- Component: Tabs | Category: Navigation | ID: tabs -->
+<!-- Variant: Horizontal -->
+<div class="w-full">
+      <!-- COMPONENT: tabs-horizontal -->
+      <div
+        data-component-id="tabs-horizontal"
+        data-component-type="tabs"
+        data-component-variant="horizontal"
+        class="w-full"
+      >
+        <div role="tablist" aria-label="Filter kategori" class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant mb-gutter-lg">
+          <button
+            role="tab"
+            id="tab-all"
+            aria-selected="true"
+            aria-controls="panel-all"
+            tabindex="0"
+            class="px-gutter-md py-gutter-sm min-h-[44px] border-b-2 border-gold-accent text-light-primary bg-light-surface-container-low rounded-t-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Semua</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-s2"
+            aria-selected="false"
+            aria-controls="panel-s2"
+            tabindex="-1"
+            class="px-gutter-md py-gutter-sm min-h-[44px] border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Magister (S2)</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-s3"
+            aria-selected="false"
+            aria-controls="panel-s3"
+            tabindex="-1"
+            class="px-gutter-md py-gutter-sm min-h-[44px] border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Doktor (S3)</span>
+          </button>
+        </div>
+
+        <div
+          role="tabpanel"
+          id="panel-all"
+          aria-labelledby="tab-all"
+          tabindex="0"
+          class="font-body text-body-md text-light-on-surface-variant"
+        >
+          Menampilkan seluruh daftar program studi Pascasarjana Poliban.
+        </div>
+      </div>
+    </div>
