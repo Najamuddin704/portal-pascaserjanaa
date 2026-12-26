@@ -6,13 +6,16 @@ Berdasarkan `AGENTS.md` dan `docs/PRD.md`. File ini mencatat konfigurasi deploy,
 
 | Lapisan | Konfigurasi |
 | --- | --- |
-| Runtime PHP | `vercel-php@0.9.0` (PHP 8.5, termasuk `pdo_pgsql`, `pdo_mysql`, `openssl`) melalui `api/index.php` |
-| Build aset | `npm run build` → Vite menghasilkan `public/build/`; di-serve lewat rewrite `/build/*` → `/public/build/*` |
-| Aset statis lain | Gambar di `public/` (hero, fasilitas, favicon, robots.txt) di-rewrite ke `/public/<file>` |
+| Runtime PHP | `vercel-php@0.9.0` (PHP 8.5, termasuk `pdo_pgsql`, `openssl`) melalui `api/index.php`, dengan Node.js `22.x` di Project Settings |
+| Framework & build | `framework: null` (**Other**), `buildCommand: npm run build`, `outputDirectory: public` → Vite menghasilkan `public/build/`, Vercel tidak lagi mencari folder `dist` |
+| Aset statis | Karena output directory = `public`, file di `public/` (`/build/*`, gambar, favicon, robots.txt) disajikan langsung oleh filesystem Vercel dengan MIME type yang benar |
+| Routing | `routes` mengarahkan `/` dan `/index.php` ke `/api/index.php` (mencegah `public/index.php` terunduh mentah), lalu `rewrites` mengarahkan sisa route Laravel ke `/api/index.php` setelah pengecekan file statis |
 | Database runtime | Supabase **Transaction Pooler** port `6543` (`sslmode=require`) |
 | Migrasi & DDL | Laravel 13 otomatis memakai koneksi `::direct` (port `5432`) bila `DB_DIRECT_HOST` diisi |
-| Session & Cache | `SESSION_DRIVER=database` (tabel `sessions`), `CACHE_STORE=array`, `QUEUE_CONNECTION=sync` |
-| Log & compiled view | `LOG_CHANNEL=stderr`, `VIEW_COMPILED_PATH=/tmp/views`, `APP_*_CACHE=/tmp/*.php` (filesystem Vercel read-only kecuali `/tmp`) |
+| Session & Cache | `SESSION_DRIVER=cookie` (tidak bergantung tabel `sessions` di serverless), `CACHE_STORE=array`, `QUEUE_CONNECTION=sync` |
+| Log, storage & compiled view | `LOG_CHANNEL=stderr`, `LARAVEL_STORAGE_PATH=/tmp/storage` (nama variabel Laravel 13, menggantikan `APP_STORAGE`), `VIEW_COMPILED_PATH=/tmp/views`, `APP_*_CACHE=/tmp/*.php` (filesystem Vercel read-only kecuali `/tmp`) |
+
+> **Catatan routing:** Jika seluruh request diarahkan ke `/api/index.php` lewat `routes` tanpa pengecualian, aset CSS/JS/gambar ikut masuk ke Laravel dan berisiko 404. Sebaliknya, jika memakai `rewrites` saja dengan `outputDirectory: "public"`, filesystem diperiksa lebih dulu sehingga `/` dapat mengunduh `public/index.php` mentah. Kombinasi `routes` (penjaga `/` & `/index.php`) + `rewrites` (catch-all Laravel) mengatasi kedua masalah tersebut.
 
 > **Catatan:** `vercel-php` adalah *community runtime*, bukan runtime resmi Vercel. Untuk kebutuhan produksi jangka panjang dengan unggahan file persisten, pertimbangkan deploy PHP via container. Lihat juga catatan keterbatasan di bagian 5.
 
@@ -25,15 +28,15 @@ Buka **Vercel Dashboard → Project → Settings → Environment Variables**. Pi
 | `APP_NAME` | `Portal Pascasarjana Poliban` | Wajib | Nama aplikasi |
 | `APP_KEY` | `base64:<hasil php artisan key:generate>` | **Wajib** | Generate dengan `php artisan key:generate`, salin nilainya saja |
 | `APP_URL` | `https://<domain-vercel>.vercel.app` | Wajib | Domain produksi / custom domain |
-| `APP_ENV` | `production` | Otomatis | Sudah ada di `vercel.json` |
-| `APP_DEBUG` | `false` | Otomatis | Sudah ada di `vercel.json` |
-| `DB_CONNECTION` | `pgsql` | Otomatis | Sudah ada di `vercel.json` |
+| `APP_ENV` | `production` | **Wajib** | Mode produksi |
+| `APP_DEBUG` | `false` | **Wajib** | Sembunyikan detail error di publik |
+| `DB_CONNECTION` | `pgsql` | **Wajib** | Driver PostgreSQL |
 | `DB_HOST` | `aws-0-<region>.pooler.supabase.com` | **Wajib** | Host Transaction Pooler Supabase |
 | `DB_PORT` | `6543` | **Wajib** | Port Transaction Pooler |
 | `DB_DATABASE` | `postgres` | **Wajib** | Nama database Supabase |
 | `DB_USERNAME` | `postgres.<project-ref>` | **Wajib** | User pooler Supabase |
 | `DB_PASSWORD` | `<supabase-db-password>` | **Wajib** | Password database Supabase (Secret) |
-| `DB_SSLMODE` | `require` | Otomatis | Sudah ada di `vercel.json` |
+| `DB_SSLMODE` | `require` | **Wajib** | Supabase mewajibkan SSL |
 | `DB_DIRECT_HOST` | `aws-0-<region>.pooler.supabase.com` | **Dianjurkan** | Host **Session Pooler** (port 5432) atau Direct DB host untuk migrasi |
 | `DB_DIRECT_PORT` | `5432` | Dianjurkan | Port Session Pooler / Direct |
 | `DB_DIRECT_DATABASE` | `postgres` | Opsional | Default mengikuti `DB_DATABASE` |
@@ -41,7 +44,32 @@ Buka **Vercel Dashboard → Project → Settings → Environment Variables**. Pi
 | `DB_DIRECT_PASSWORD` | `<supabase-db-password>` | Opsional | Default mengikuti `DB_PASSWORD` (Secret) |
 | `DB_DIRECT_SSLMODE` | `require` | Opsional | Default mengikuti `DB_SSLMODE` |
 
-Nilai non-rahasia lain (`SESSION_DRIVER=database`, `SESSION_SECURE_COOKIE=true`, `CACHE_STORE=array`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`, path `/tmp`) sudah ditetapkan di `vercel.json` dan tidak perlu diisi ulang kecuali ingin di-override.
+**Semua environment variable wajib diisi di Dashboard**, termasuk nilai non-rahasia berikut. Blok `env` di `vercel.json` **tidak dipakai** karena sudah `deprecated` menurut skema resmi Vercel (`https://openapi.vercel.sh/vercel.json`) dan memicu peringatan *"value is deprecated"*. Tanpa variabel-variabel ini, Laravel akan memakai default lokal (`SESSION_DRIVER=database`, log ke `storage/logs`, cache `database`) yang bermasalah pada filesystem Vercel yang *read-only* kecuali `/tmp`.
+
+Daftar nilai non-rahasia siap salin (masukkan satu per satu di Dashboard, atau lewat `vercel env add <NAME> production --value <VALUE>` — **tidak ada kredensial di sini**):
+
+```text
+APP_ENV=production
+APP_DEBUG=false
+DB_CONNECTION=pgsql
+DB_SSLMODE=require
+SESSION_DRIVER=cookie
+SESSION_SECURE_COOKIE=true
+CACHE_STORE=array
+QUEUE_CONNECTION=sync
+LOG_CHANNEL=stderr
+LARAVEL_STORAGE_PATH=/tmp/storage
+VIEW_COMPILED_PATH=/tmp/views
+APP_CONFIG_CACHE=/tmp/config.php
+APP_EVENTS_CACHE=/tmp/events.php
+APP_PACKAGES_CACHE=/tmp/packages.php
+APP_ROUTES_CACHE=/tmp/routes.php
+APP_SERVICES_CACHE=/tmp/services.php
+```
+
+Pastikan **tidak** ada Environment Variable di Dashboard yang menetapkan `SESSION_DRIVER=database` (harus `cookie` agar sinkron dengan serverless dan tidak bergantung tabel `sessions`).
+
+Di **Project Settings → Build and Deployment**, pastikan Framework Preset **Other**, Override untuk Build/Output/Install Command **OFF** (nilai dari `vercel.json` yang berlaku), Root Directory `./`, dan **Node.js Version `22.x`** sesuai rekomendasi `vercel-php@0.9.0`.
 
 Setelah env var diisi, lakukan **Redeploy** agar perubahan berlaku.
 
