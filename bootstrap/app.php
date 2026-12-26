@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->redirectUsersTo('/admin/dashboard');
+        $middleware->redirectGuestsTo('/admin/login');
 
         // Vercel meneruskan HTTPS & IP klien lewat header X-Forwarded-*.
         if (env('VERCEL')) {
