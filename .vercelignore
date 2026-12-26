@@ -1,0 +1,17 @@
+# Jangan pernah mengunggah file environment lokal ke Vercel
+.env
+.env.*
+!.env.example
+
+# File lokal / tidak dibutuhkan saat runtime
+.git
+.vercel
+node_modules
+storage/logs/*.log
+storage/framework/views/*.php
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/testing/*
+tests
+design
+*.md

@@ -96,7 +96,25 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
-            'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Supabase mewajibkan SSL; lokal tetap memakai "prefer" bila server tanpa TLS.
+            'sslmode' => env('DB_SSLMODE', env('VERCEL') ? 'require' : 'prefer'),
+
+            /*
+             * Koneksi langsung (port 5432 / Session Pooler) untuk migrasi & DDL.
+             * Bila diisi, Laravel 13 otomatis:
+             *  - memakai emulated prepares pada koneksi pooled (Transaction Pooler 6543),
+             *  - mengarahkan `php artisan migrate|rollback|fresh` ke koneksi `::direct`
+             *    agar DDL tidak terkena batasan PgBouncer transaction pooling.
+             * Kosongkan untuk instalasi PostgreSQL lokal biasa.
+             */
+            'direct' => env('DB_DIRECT_HOST') ? [
+                'host' => env('DB_DIRECT_HOST'),
+                'port' => env('DB_DIRECT_PORT', '5432'),
+                'database' => env('DB_DIRECT_DATABASE', env('DB_DATABASE', 'laravel')),
+                'username' => env('DB_DIRECT_USERNAME', env('DB_USERNAME', 'root')),
+                'password' => env('DB_DIRECT_PASSWORD', env('DB_PASSWORD', '')),
+                'sslmode' => env('DB_DIRECT_SSLMODE', env('DB_SSLMODE', 'require')),
+            ] : null,
         ],
 
         'sqlsrv' => [
